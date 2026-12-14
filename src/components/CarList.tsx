@@ -88,7 +88,7 @@ const CarList = () => {
       {cars.map((car, idx) => (
         <div
           key={car.unique_id ? car.unique_id : `${car.mark_id}-${car.folder_id}-${idx}`}
-          className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-200 p-4 flex flex-col gap-3 border border-gray-100 hover:border-blue-400 min-h-[420px]"
+          className="showroom-card p-4 flex flex-col gap-3 border min-h-[420px]"
         >
           <div className="w-full aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center mb-2">
             {car.images?.image?.[0] ? <Image
@@ -104,7 +104,7 @@ const CarList = () => {
           <div className="font-bold text-black text-lg truncate" title={car.mark_id + " " + car.folder_id}>
             {car.mark_id} {car.folder_id}
           </div>
-          <div className="text-blue-600 font-bold text-xl flex items-center gap-2">
+          <div className="showroom-price font-bold text-xl flex items-center gap-2">
             {car.price.toLocaleString()} ₽
             {/* <span className="text-gray-400 font-normal text-base">от 27 129 ₽/мес</span> */}
           </div>
@@ -164,7 +164,7 @@ const CarList = () => {
                 <path d="M10 32 L16 52 A6 6 0 0 0 4 52 Z"/>
               </svg>
             </button>
-            <button disabled className="flex-1 bg-slate-400 text-white rounded-xl px-4 py-3 font-bold text-base" style={{minWidth:'120px'}} title="Покупки в портфолио-демо недоступны">
+            <button disabled className="flex-1 bg-slate-400 text-white rounded-xl px-4 py-3 font-bold text-base" title="Покупки в портфолио-демо недоступны">
               ДЕМО
             </button>
           </div>
