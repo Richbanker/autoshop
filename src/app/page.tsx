@@ -7,8 +7,13 @@ export const dynamic = "force-dynamic";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col gap-6 px-2 py-4 sm:px-4 sm:py-6">
+    <div className="showroom min-h-screen px-4 py-6 sm:px-6 sm:py-9">
       <div className="max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <header className="showroom-hero">
+          <p>AutoShop / Каталог</p>
+          <h1>Автосалон</h1>
+          <div>Сравните цены, пробег и комплектации автомобилей.</div>
+        </header>
         <Suspense fallback={null}>
           <Sort />
         </Suspense>
