@@ -24,3 +24,12 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.showroom { background: #f2eee6; color: #242323; }
+.showroom-hero { position: relative; overflow: hidden; background: repeating-linear-gradient(124deg, #242528, #242528 35px, #2b2c2f 36px, #2b2c2f 70px); color: #fff8eb; border-left: 6px solid #d65338; padding: clamp(20px, 5vw, 52px); }
+.showroom-hero p { color: #ffc9af; font-size: .75rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.showroom-hero h1 { font-family: Georgia, serif; font-size: clamp(44px, 8vw, 92px); line-height: 1.04; letter-spacing: -.055em; margin: .15em 0; }
+.showroom-hero div { color: #f3dfd0; max-width: 45ch; }
+.showroom-card { background: #fffdf6; border-color: #ded7c9; border-radius: 12px; box-shadow: 0 6px 16px #2622220c; }
+.showroom-price { color: #9c2c19; font-variant-numeric: tabular-nums; }
+.showroom :is(button, select, a):focus-visible { outline: 2px solid #9c2c19; outline-offset: 3px; }
