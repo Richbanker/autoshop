@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 
 interface Car {
@@ -37,7 +37,9 @@ interface ApiResponse {
 }
 
 const CarList = () => {
+  const router = useRouter();
   const searchParams = useSearchParams();
+  const currentQuery = searchParams.toString();
   const [cars, setCars] = useState<Car[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -63,7 +65,23 @@ const CarList = () => {
       .then((data: ApiResponse) => {
         if (controller.signal.aborted) return;
         if (!Array.isArray(data.data)) throw new Error("Invalid catalog response");
-        setCars(data.data || []);
+        const requestedPage = Number(page);
+        const lastPage = data.meta?.pageCount;
+        if (
+          data.data.length === 0 &&
+          data.meta?.total > 0 &&
+          Number.isSafeInteger(requestedPage) &&
+          Number.isSafeInteger(lastPage) &&
+          lastPage > 0 &&
+          requestedPage > lastPage
+        ) {
+          const nextQuery = new URLSearchParams(currentQuery);
+          nextQuery.set("page", String(lastPage));
+          router.replace(`/?${nextQuery.toString()}${window.location.hash}`, { scroll: false });
+          return;
+        }
+
+        setCars(data.data);
         setIsDemo(data.source === "demo");
         setLoading(false);
       })
@@ -73,7 +91,7 @@ const CarList = () => {
         setLoading(false);
       });
     return () => controller.abort();
-  }, [page, sort, order]);
+  }, [page, sort, order, currentQuery, router]);
 
   if (loading) {
     return <div className="col-span-full text-center text-gray-400">Загрузка автомобилей...</div>;
