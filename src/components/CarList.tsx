@@ -127,7 +127,7 @@ const CarList = () => {
             {car.mark_id} {car.folder_id}
           </div>
           <div className="showroom-price font-bold text-xl flex items-center gap-2">
-            {car.price.toLocaleString()} ₽
+            {typeof car.price === "number" && Number.isFinite(car.price) ? `${car.price.toLocaleString()} ₽` : "Цена не указана"}
             {/* <span className="text-gray-400 font-normal text-base">от 27 129 ₽/мес</span> */}
           </div>
           <div className="text-sm text-[#2d3a4a] flex flex-wrap gap-x-3 gap-y-1 mt-1 items-center">
@@ -143,7 +143,7 @@ const CarList = () => {
             <span className="flex items-center gap-1">
               {/* speedometer icon */}
               <svg className="w-4 h-4 text-[#6b7a90]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m0 0a7 7 0 1 1 7-7m-7 7a7 7 0 0 1-7-7m7 7a7 7 0 0 0 7-7"/></svg>
-              {car.run.toLocaleString()} км
+              {typeof car.run === "number" && Number.isFinite(car.run) ? `${car.run.toLocaleString()} км` : "Пробег не указан"}
             </span>
             <span className="flex items-center gap-1">
               {/* gearbox icon */}
