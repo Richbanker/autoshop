@@ -44,6 +44,7 @@ const CarList = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isDemo, setIsDemo] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   const page = searchParams.get("page") || "1";
   const sort = searchParams.get("sort") || "";
@@ -91,13 +92,20 @@ const CarList = () => {
         setLoading(false);
       });
     return () => controller.abort();
-  }, [page, sort, order, currentQuery, router]);
+  }, [page, sort, order, currentQuery, router, retryCount]);
 
   if (loading) {
     return <div className="col-span-full text-center text-gray-400">Загрузка автомобилей...</div>;
   }
   if (error) {
-    return <div className="col-span-full text-center text-red-500">{error}</div>;
+    return (
+      <div className="col-span-full text-center">
+        <p role="alert" className="text-red-500">{error}</p>
+        <button type="button" className="mt-3 rounded-lg border px-4 py-2" onClick={() => setRetryCount((count) => count + 1)}>
+          Повторить загрузку
+        </button>
+      </div>
+    );
   }
   if (!cars.length) {
     return <div className="col-span-full text-center text-gray-400">Нет автомобилей</div>;
