@@ -36,6 +36,26 @@ interface ApiResponse {
   };
 }
 
+const CarPhoto = ({ src, alt }: { src?: string; alt: string }) => {
+  const [failedSource, setFailedSource] = useState<string | null>(null);
+
+  if (!src || failedSource === src) {
+    return <div role="img" aria-label="Фотография автомобиля недоступна" className="flex h-full w-full items-center justify-center bg-slate-200 text-sm text-slate-600">Фото отсутствует</div>;
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={320}
+      height={240}
+      className="object-cover w-full h-full"
+      style={{ width: "100%", height: "auto" }}
+      onError={() => setFailedSource(src)}
+    />
+  );
+};
+
 const CarList = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -121,15 +141,7 @@ const CarList = () => {
           className="showroom-card p-4 flex flex-col gap-3 border min-h-[420px]"
         >
           <div className="w-full aspect-[4/3] bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center mb-2">
-            {car.images?.image?.[0] ? <Image
-              src={car.images.image[0]}
-              alt={car.mark_id + " " + car.folder_id}
-              width={320}
-              height={240}
-              className="object-cover w-full h-full"
-              style={{ width: "100%", height: "auto" }}
-              priority={false}
-            /> : <div role="img" aria-label="Фотография автомобиля отсутствует" className="flex h-full w-full items-center justify-center bg-slate-200 text-sm text-slate-600">Фото отсутствует</div>}
+            <CarPhoto src={car.images?.image?.[0]} alt={car.mark_id + " " + car.folder_id} />
           </div>
           <div className="font-bold text-black text-lg truncate" title={car.mark_id + " " + car.folder_id}>
             {car.mark_id} {car.folder_id}
